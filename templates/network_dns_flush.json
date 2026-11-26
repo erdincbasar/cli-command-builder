@@ -1,0 +1,125 @@
+{
+  "id": "network_dns_flush",
+  "category": {
+    "en": "Network & Diagnostics",
+    "tr": "Ağ ve Tanılama"
+  },
+  "title": {
+    "en": "DNS Lookup & Cache Flush",
+    "tr": "DNS Sorgulama ve Önbellek"
+  },
+  "shell": "cmd",
+  "description": {
+    "en": "Query specific DNS record types (A, AAAA, MX, TXT, CNAME, NS) against any resolver and optionally flush the Windows DNS cache.",
+    "tr": "Herhangi bir DNS sunucusundan belirli DNS kayıtlarını (A, AAAA, MX, TXT, CNAME, NS) sorgulayın ve isteğe bağlı Windows DNS önbelleğini temizleyin."
+  },
+  "base_command": "nslookup",
+  "command_pattern": "{base_command} {record_type} {query_mode} {hostname} {dns_server} {flags}",
+  "inputs": [
+    {
+      "key": "hostname",
+      "label": {
+        "en": "Domain or IP Address",
+        "tr": "Alan Adı veya IP Adresi"
+      },
+      "type": "text",
+      "required": true,
+      "quote": false,
+      "placeholder": {
+        "en": "e.g. example.com",
+        "tr": "örn. example.com"
+      },
+      "hint": {
+        "en": "Target domain name for forward lookup, or IP address for reverse PTR lookup.",
+        "tr": "İleri sorgulama için hedef alan adı veya ters PTR sorgusu için IP adresi."
+      }
+    },
+    {
+      "key": "record_type",
+      "label": {
+        "en": "DNS Record Type",
+        "tr": "DNS Kayıt Türü"
+      },
+      "type": "dropdown",
+      "required": false,
+      "quote": false,
+      "default": "-type=A",
+      "hint": {
+        "en": "Select which DNS record type to request from the resolver.",
+        "tr": "DNS çözümleyicisinden hangi kayıt türünün isteneceğini seçin."
+      },
+      "choices": [
+        { "label": { "en": "A — IPv4 Address", "tr": "A — IPv4 Adresi" }, "value": "-type=A" },
+        { "label": { "en": "AAAA — IPv6 Address", "tr": "AAAA — IPv6 Adresi" }, "value": "-type=AAAA" },
+        { "label": { "en": "MX — Mail Servers", "tr": "MX — E-posta Sunucuları" }, "value": "-type=MX" },
+        { "label": { "en": "TXT — SPF / DKIM / Verification", "tr": "TXT — SPF / DKIM / Doğrulama" }, "value": "-type=TXT" },
+        { "label": { "en": "CNAME — Canonical Alias", "tr": "CNAME — Takma Ad (Alias)" }, "value": "-type=CNAME" },
+        { "label": { "en": "NS — Authoritative Name Servers", "tr": "NS — Yetkili Ad Sunucuları" }, "value": "-type=NS" }
+      ]
+    },
+    {
+      "key": "dns_server",
+      "label": {
+        "en": "Custom DNS Server (Optional)",
+        "tr": "Özel DNS Sunucusu (İsteğe Bağlı)"
+      },
+      "type": "text",
+      "required": false,
+      "quote": false,
+      "placeholder": {
+        "en": "e.g. 8.8.8.8 (Google) or 1.1.1.1 (Cloudflare)",
+        "tr": "örn. 8.8.8.8 (Google) veya 1.1.1.1 (Cloudflare)"
+      },
+      "hint": {
+        "en": "Leave blank to query your system's currently configured DNS server.",
+        "tr": "Sisteminizin mevcut DNS sunucusunu kullanmak için boş bırakın."
+      }
+    },
+    {
+      "key": "query_mode",
+      "label": {
+        "en": "Query Verbosity",
+        "tr": "Sorgu Ayrıntı Düzeyi"
+      },
+      "type": "dropdown",
+      "required": false,
+      "quote": false,
+      "default": "",
+      "choices": [
+        { "label": { "en": "Standard Query", "tr": "Standart Sorgu" }, "value": "" },
+        { "label": { "en": "Verbose Debug (-debug)", "tr": "Ayrıntılı Hata Ayıklama (-debug)" }, "value": "-debug" },
+        { "label": { "en": "Non-Recursive (-norecurse)", "tr": "Özyinelemesiz (-norecurse)" }, "value": "-norecurse" }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "flush_dns",
+      "label": {
+        "en": "Flush Local DNS Cache Afterwards (&& ipconfig /flushdns)",
+        "tr": "Sonrasında Yerel DNS Önbelleğini Temizle (&& ipconfig /flushdns)"
+      },
+      "flag": "&& ipconfig /flushdns",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Clears stale cached DNS entries on Windows immediately after the lookup.",
+        "tr": "Sorgudan hemen sonra Windows'taki eski DNS önbellek kayıtlarını temizler."
+      }
+    },
+    {
+      "key": "register_dns",
+      "label": {
+        "en": "Re-Register DHCP & DNS Names (&& ipconfig /registerdns)",
+        "tr": "DHCP ve DNS Adlarını Yeniden Kaydet (&& ipconfig /registerdns)"
+      },
+      "flag": "&& ipconfig /registerdns",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Refreshes all DHCP leases and re-registers local DNS host names (requires Admin).",
+        "tr": "Tüm DHCP kiralamalarını yeniler ve yerel DNS adlarını yeniden kaydeder (Yönetici gerektirir)."
+      }
+    }
+  ]
+}

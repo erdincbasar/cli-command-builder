@@ -1,0 +1,115 @@
+{
+  "id": "network_port_killer",
+  "category": {
+    "en": "Network & Diagnostics",
+    "tr": "Ağ ve Tanılama"
+  },
+  "title": {
+    "en": "Port Inspector & Killer",
+    "tr": "Port İnceleyici ve Sonlandırıcı"
+  },
+  "shell": "powershell",
+  "description": {
+    "en": "Identify which process (PID) is occupying a local TCP port using netstat or PowerShell, and optionally terminate it.",
+    "tr": "Yerel bir TCP portunu hangi işlemin (PID) kullandığını netstat veya PowerShell ile bulun ve isteğe bağlı sonlandırın."
+  },
+  "base_command": "netstat",
+  "command_pattern": "{mode}",
+  "inputs": [
+    {
+      "key": "port",
+      "label": {
+        "en": "Local Port Number",
+        "tr": "Yerel Port Numarası"
+      },
+      "type": "number",
+      "required": true,
+      "quote": false,
+      "placeholder": {
+        "en": "e.g. 3000, 5173, 8080",
+        "tr": "örn. 3000, 5173, 8080"
+      },
+      "hint": {
+        "en": "TCP port number (1–65535) to inspect or free up.",
+        "tr": "İncelenecek veya serbest bırakılacak TCP port numarası (1–65535)."
+      }
+    },
+    {
+      "key": "mode",
+      "label": {
+        "en": "Inspection / Action Mode",
+        "tr": "İnceleme / İşlem Modu"
+      },
+      "type": "dropdown",
+      "required": true,
+      "quote": false,
+      "default": "netstat -ano | findstr :{port}",
+      "hint": {
+        "en": "Start with netstat or Get-Process to verify the process name before choosing Stop-Process.",
+        "tr": "Stop-Process seçmeden önce işlem adını doğrulamak için netstat veya Get-Process ile başlayın."
+      },
+      "choices": [
+        {
+          "label": { "en": "Find PID via netstat (netstat -ano | findstr :PORT)", "tr": "netstat ile PID Bul (netstat -ano | findstr :PORT)" },
+          "value": "netstat -ano | findstr :{port}"
+        },
+        {
+          "label": { "en": "Inspect Process Name via PowerShell (Get-Process)", "tr": "PowerShell ile İşlem Adını İncele (Get-Process)" },
+          "value": "Get-NetTCPConnection -LocalPort {port} | Select-Object LocalAddress,LocalPort,State,OwningProcess,@{N='Process';E={(Get-Process -Id $_.OwningProcess).ProcessName}}"
+        },
+        {
+          "label": { "en": "Terminate Process on Port (Stop-Process)", "tr": "Porttaki İşlemi Sonlandır (Stop-Process)" },
+          "value": "Get-NetTCPConnection -LocalPort {port} -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess {flags} }"
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "what_if",
+      "label": {
+        "en": "Safe Dry Run for Stop-Process (-WhatIf)",
+        "tr": "Stop-Process İçin Güvenli Önizleme (-WhatIf)"
+      },
+      "flag": "-WhatIf",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Shows which PID would be terminated without actually stopping it (applies in Terminate mode).",
+        "tr": "İşlemi gerçekten kapatmadan hangi PID'in sonlandırılacağını gösterir (Sonlandırma modunda geçerlidir)."
+      }
+    },
+    {
+      "key": "confirm",
+      "label": {
+        "en": "Prompt Before Killing (-Confirm)",
+        "tr": "Sonlandırmadan Önce Onay İste (-Confirm)"
+      },
+      "flag": "-Confirm",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Asks interactive confirmation before Stop-Process terminates each owning process.",
+        "tr": "Stop-Process her işlemi kapatmadan önce kullanıcı onayı ister."
+      }
+    },
+    {
+      "key": "force",
+      "label": {
+        "en": "Force Kill Immediately (-Force)",
+        "tr": "Anında Zorla Sonlandır (-Force)"
+      },
+      "flag": "-Force",
+      "default": false,
+      "danger_level": "high",
+      "warning_text": {
+        "en": "WARNING (-Force): Immediately terminates the process bound to this port without saving open data or graceful shutdown!",
+        "tr": "UYARI (-Force): Bu porta bağlı işlemi verileri kaydetmeden ve düzgün kapatmadan anında sonlandırır!"
+      },
+      "hint": {
+        "en": "Disable -WhatIf and use -Force only when a process refuses normal termination.",
+        "tr": "Yalnızca işlem normal şekilde kapanmayı reddettiğinde -WhatIf'i kaldırıp -Force kullanın."
+      }
+    }
+  ]
+}

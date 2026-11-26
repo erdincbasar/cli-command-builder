@@ -1,0 +1,120 @@
+{
+  "id": "system_dism_sfc",
+  "category": {
+    "en": "System & Repair",
+    "tr": "Sistem ve Onarım"
+  },
+  "title": {
+    "en": "DISM & SFC Repair",
+    "tr": "DISM ve SFC Onarımı"
+  },
+  "shell": "cmd",
+  "description": {
+    "en": "Check, scan, and repair Windows system image corruption and protected OS files (run in an elevated Administrator CMD).",
+    "tr": "Windows sistem görüntüsündeki bozulmaları ve korumalı işletim sistemi dosyalarını tarayıp onarın (Yönetici CMD'de çalıştırın)."
+  },
+  "base_command": "DISM",
+  "command_pattern": "{repair_mode} {source_wim} {flags}",
+  "inputs": [
+    {
+      "key": "repair_mode",
+      "label": {
+        "en": "Repair Action",
+        "tr": "Onarım İşlemi"
+      },
+      "type": "dropdown",
+      "required": true,
+      "quote": false,
+      "default": "DISM /Online /Cleanup-Image /RestoreHealth",
+      "hint": {
+        "en": "Start with /CheckHealth or /ScanHealth for read-only inspection, or run /RestoreHealth followed by SFC.",
+        "tr": "Salt okunur kontrol için /CheckHealth veya /ScanHealth, tam onarım için /RestoreHealth + SFC seçin."
+      },
+      "choices": [
+        {
+          "label": { "en": "DISM RestoreHealth (Repair Windows Image)", "tr": "DISM RestoreHealth (Windows İmajını Onar)" },
+          "value": "DISM /Online /Cleanup-Image /RestoreHealth"
+        },
+        {
+          "label": { "en": "DISM CheckHealth (Quick Corruption Flag Check)", "tr": "DISM CheckHealth (Hızlı Bozulma Kontrolü)" },
+          "value": "DISM /Online /Cleanup-Image /CheckHealth"
+        },
+        {
+          "label": { "en": "DISM ScanHealth (Deep Component Store Scan)", "tr": "DISM ScanHealth (Derin Bileşen Deposu Taraması)" },
+          "value": "DISM /Online /Cleanup-Image /ScanHealth"
+        },
+        {
+          "label": { "en": "SFC Only (sfc /scannow)", "tr": "Yalnızca SFC (sfc /scannow)" },
+          "value": "sfc /scannow"
+        },
+        {
+          "label": { "en": "Full Repair Chain (DISM RestoreHealth && SFC)", "tr": "Tam Onarım Zinciri (DISM RestoreHealth && SFC)" },
+          "value": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        }
+      ]
+    },
+    {
+      "key": "source_wim",
+      "label": {
+        "en": "Offline WIM/ESD Repair Source (Optional)",
+        "tr": "Çevrimdışı WIM/ESD Onarım Kaynağı (İsteğe Bağlı)"
+      },
+      "type": "file_picker",
+      "required": false,
+      "quote": true,
+      "prefix": "/Source:",
+      "placeholder": {
+        "en": "Optional path to install.wim or install.esd...",
+        "tr": "İsteğe bağlı install.wim veya install.esd yolu..."
+      },
+      "hint": {
+        "en": "Only for DISM /RestoreHealth when repairing without Windows Update.",
+        "tr": "Yalnızca Windows Update olmadan çevrimdışı DISM /RestoreHealth onarımı için kullanılır."
+      }
+    }
+  ],
+  "options": [
+    {
+      "key": "limit_access",
+      "label": {
+        "en": "Offline Source Only — Block Windows Update (/LimitAccess)",
+        "tr": "Yalnızca Çevrimdışı Kaynak — Windows Update'i Engelle (/LimitAccess)"
+      },
+      "flag": "/LimitAccess",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Use alongside /Source to prevent DISM from contacting Windows Update servers.",
+        "tr": "DISM'in Windows Update sunucularına bağlanmasını önlemek için /Source ile birlikte kullanın."
+      }
+    },
+    {
+      "key": "no_restart",
+      "label": {
+        "en": "Suppress Automatic Reboot (/NoRestart)",
+        "tr": "Otomatik Yeniden Başlatmayı Engelle (/NoRestart)"
+      },
+      "flag": "/NoRestart",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Prevents DISM from restarting the PC automatically after servicing.",
+        "tr": "Onarım tamamlandıktan sonra bilgisayarın otomatik yeniden başlamasını önler."
+      }
+    },
+    {
+      "key": "chain_sfc",
+      "label": {
+        "en": "Run System File Checker Afterwards (&& sfc /scannow)",
+        "tr": "Sonrasında Sistem Dosya Denetleyicisi Çalıştır (&& sfc /scannow)"
+      },
+      "flag": "&& sfc /scannow",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Appends sfc /scannow to verify protected OS files right after DISM finishes.",
+        "tr": "DISM tamamlandıktan hemen sonra korumalı sistem dosyalarını doğrulamak için sfc /scannow ekler."
+      }
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "ps_bulk_rename",
+  "category": {
+    "en": "PowerShell Automation",
+    "tr": "PowerShell Otomasyonu"
+  },
+  "title": {
+    "en": "Bulk File Rename",
+    "tr": "Toplu Dosya Yeniden Adlandırma"
+  },
+  "shell": "powershell",
+  "description": {
+    "en": "Batch-rename files using regex/text replacement, prefixes, suffixes, or extension swaps with built-in -WhatIf simulation.",
+    "tr": "Dahili -WhatIf simülasyonu ile regex/metin değiştirme, önek, sonek veya uzantı değişimi yaparak dosyaları topluca yeniden adlandırın."
+  },
+  "base_command": "Get-ChildItem",
+  "command_pattern": "{base_command} -Path {target_folder} -File -Filter {file_filter} {scope} | Rename-Item -NewName {rename_mode} {flags}",
+  "inputs": [
+    {
+      "key": "target_folder",
+      "label": {
+        "en": "Target Folder",
+        "tr": "Hedef Klasör"
+      },
+      "type": "folder_picker",
+      "required": true,
+      "quote": true,
+      "placeholder": {
+        "en": "Select folder containing files to rename...",
+        "tr": "Yeniden adlandırılacak dosyaların klasörünü seçin..."
+      },
+      "hint": {
+        "en": "Directory where matching files will be renamed. Keep -WhatIf checked on your first run.",
+        "tr": "Eşleşen dosyaların yeniden adlandırılacağı dizin. İlk çalıştırmada -WhatIf seçeneğini açık tutun."
+      }
+    },
+    {
+      "key": "file_filter",
+      "label": {
+        "en": "Filename Filter",
+        "tr": "Dosya Adı Filtresi"
+      },
+      "type": "text",
+      "required": true,
+      "quote": true,
+      "default": "*.*",
+      "placeholder": {
+        "en": "e.g. *.jpg, IMG_*.png, *.*",
+        "tr": "örn. *.jpg, IMG_*.png, *.*"
+      },
+      "hint": {
+        "en": "Wildcard pattern limiting which files are matched by Get-ChildItem.",
+        "tr": "Get-ChildItem tarafından hangi dosyaların eşleştirileceğini sınırlayan joker desen."
+      }
+    },
+    {
+      "key": "rename_mode",
+      "label": {
+        "en": "Rename Operation",
+        "tr": "Yeniden Adlandırma İşlemi"
+      },
+      "type": "dropdown",
+      "required": true,
+      "quote": false,
+      "default": "{ $_.Name -replace {find_text}, {replace_text} }",
+      "hint": {
+        "en": "Switch between regex/text replacement, adding a prefix/suffix, or changing file extensions.",
+        "tr": "Metin/regex değiştirme, önek/sonek ekleme veya dosya uzantısı değiştirme arasında seçim yapın."
+      },
+      "choices": [
+        {
+          "label": { "en": "Replace Text / Regex (-replace)", "tr": "Metin / Regex Değiştir (-replace)" },
+          "value": "{ $_.Name -replace {find_text}, {replace_text} }"
+        },
+        {
+          "label": { "en": "Add Prefix to Filename", "tr": "Dosya Adına Önek Ekle" },
+          "value": "{ {replace_text} + $_.Name }"
+        },
+        {
+          "label": { "en": "Add Suffix Before Extension", "tr": "Uzantıdan Önce Sonek Ekle" },
+          "value": "{ $_.BaseName + {replace_text} + $_.Extension }"
+        },
+        {
+          "label": { "en": "Change File Extension (e.g. .txt -> .md)", "tr": "Dosya Uzantısını Değiştir (örn. .txt -> .md)" },
+          "value": "{ $_.BaseName + {replace_text} }"
+        }
+      ]
+    },
+    {
+      "key": "find_text",
+      "label": {
+        "en": "Find Text / Regex Pattern (For Replace Mode)",
+        "tr": "Aranacak Metin / Regex (Değiştir Modu İçin)"
+      },
+      "type": "text",
+      "required": false,
+      "quote": true,
+      "placeholder": {
+        "en": "e.g. draft_ or \\s+",
+        "tr": "örn. taslak_ veya \\s+"
+      },
+      "hint": {
+        "en": "Used only in Replace mode. Leave blank for Prefix, Suffix, or Extension modes.",
+        "tr": "Yalnızca Değiştir modunda kullanılır. Önek, Sonek veya Uzantı modlarında boş bırakın."
+      }
+    },
+    {
+      "key": "replace_text",
+      "label": {
+        "en": "Replacement / Prefix / Suffix / New Extension",
+        "tr": "Yeni Metin / Önek / Sonek / Yeni Uzantı"
+      },
+      "type": "text",
+      "required": true,
+      "quote": true,
+      "placeholder": {
+        "en": "e.g. final_ or 2026_ or _v2 or .md",
+        "tr": "örn. son_ veya 2026_ veya _v2 veya .md"
+      },
+      "hint": {
+        "en": "For extension changes, include the leading dot (e.g. .md or .webp).",
+        "tr": "Uzantı değişimi için başa nokta ekleyin (örn. .md veya .webp)."
+      }
+    },
+    {
+      "key": "scope",
+      "label": {
+        "en": "Directory Scope",
+        "tr": "Klasör Kapsamı"
+      },
+      "type": "dropdown",
+      "required": false,
+      "quote": false,
+      "default": "",
+      "choices": [
+        { "label": { "en": "Current Folder Only", "tr": "Yalnızca Mevcut Klasör" }, "value": "" },
+        { "label": { "en": "Include All Subfolders (-Recurse)", "tr": "Tüm Alt Klasörleri Dahil Et (-Recurse)" }, "value": "-Recurse" }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "what_if",
+      "label": {
+        "en": "Safe Dry Run — Simulate Without Renaming (-WhatIf)",
+        "tr": "Güvenli Simülasyon — Değiştirmeden Önizle (-WhatIf)"
+      },
+      "flag": "-WhatIf",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Prints every planned rename without touching any files on disk. Uncheck only after verifying.",
+        "tr": "Diskteki hiçbir dosyaya dokunmadan planlanan değişiklikleri gösterir. Doğruladıktan sonra kaldırın."
+      }
+    },
+    {
+      "key": "verbose",
+      "label": {
+        "en": "Print Each Renamed File (-Verbose)",
+        "tr": "Yeniden Adlandırılan Her Dosyayı Yazdır (-Verbose)"
+      },
+      "flag": "-Verbose",
+      "default": false,
+      "danger_level": "none"
+    },
+    {
+      "key": "confirm",
+      "label": {
+        "en": "Prompt Before Every File (-Confirm)",
+        "tr": "Her Dosya Öncesi Onay İste (-Confirm)"
+      },
+      "flag": "-Confirm",
+      "default": false,
+      "danger_level": "none"
+    },
+    {
+      "key": "force",
+      "label": {
+        "en": "Force Rename Hidden / Read-Only Files (-Force)",
+        "tr": "Gizli / Salt Okunur Dosyaları Zorla Yeniden Adlandır (-Force)"
+      },
+      "flag": "-Force",
+      "default": false,
+      "danger_level": "high",
+      "warning_text": {
+        "en": "WARNING (-Force): Bypasses read-only and hidden file protections while batch-renaming!",
+        "tr": "UYARI (-Force): Toplu yeniden adlandırma sırasında salt okunur ve gizli dosya korumalarını atlar!"
+      },
+      "hint": {
+        "en": "Avoid enabling -Force on system folders or root drives.",
+        "tr": "Sistem klasörlerinde veya kök sürücülerde -Force kullanmaktan kaçının."
+      }
+    }
+  ]
+}

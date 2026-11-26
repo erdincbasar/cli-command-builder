@@ -1,0 +1,156 @@
+{
+  "id": "system_winget",
+  "category": {
+    "en": "System & Repair",
+    "tr": "Sistem ve Onarım"
+  },
+  "title": {
+    "en": "Winget Package Manager",
+    "tr": "Winget Paket Yöneticisi"
+  },
+  "shell": "cmd",
+  "description": {
+    "en": "Search, install, upgrade, or uninstall Windows applications cleanly via the official Windows Package Manager (winget).",
+    "tr": "Resmi Windows Paket Yöneticisi (winget) ile uygulamaları arayın, sessiz kurun, güncelleyin veya kaldırın."
+  },
+  "base_command": "winget",
+  "command_pattern": "{base_command} {action} {package_id} {search_query} {flags}",
+  "inputs": [
+    {
+      "key": "action",
+      "label": {
+        "en": "Winget Action",
+        "tr": "Winget İşlemi"
+      },
+      "type": "dropdown",
+      "required": true,
+      "quote": false,
+      "default": "install",
+      "hint": {
+        "en": "Choose whether to search the catalog, install/uninstall an app, or upgrade existing software.",
+        "tr": "Katalogda arama, uygulama kurma/kaldırma veya yüklü yazılımları güncelleme işlemini seçin."
+      },
+      "choices": [
+        { "label": { "en": "Install Package (install)", "tr": "Paket Kur (install)" }, "value": "install" },
+        { "label": { "en": "Search Catalog (search)", "tr": "Katalogda Ara (search)" }, "value": "search" },
+        { "label": { "en": "Upgrade Packages (upgrade)", "tr": "Paketleri Güncelle (upgrade)" }, "value": "upgrade" },
+        { "label": { "en": "Uninstall Package (uninstall)", "tr": "Paketi Kaldır (uninstall)" }, "value": "uninstall" },
+        { "label": { "en": "List Installed Apps (list)", "tr": "Yüklü Uygulamaları Listele (list)" }, "value": "list" },
+        { "label": { "en": "Show Package Details (show)", "tr": "Paket Ayrıntılarını Göster (show)" }, "value": "show" }
+      ]
+    },
+    {
+      "key": "package_id",
+      "label": {
+        "en": "Exact Package ID (--id)",
+        "tr": "Tam Paket Kimliği (--id)"
+      },
+      "type": "text",
+      "required": false,
+      "quote": false,
+      "prefix": "--id ",
+      "placeholder": {
+        "en": "e.g. Microsoft.PowerToys or 7zip.7zip",
+        "tr": "örn. Microsoft.PowerToys veya 7zip.7zip"
+      },
+      "hint": {
+        "en": "Recommended for install/uninstall to avoid ambiguous name matches. Leave blank for --all upgrades.",
+        "tr": "Belirsiz isim eşleşmelerini önlemek için önerilir. Tümünü güncellemek (--all) için boş bırakın."
+      }
+    },
+    {
+      "key": "search_query",
+      "label": {
+        "en": "Search Keyword / App Name (Optional)",
+        "tr": "Arama Anahtar Kelimesi / Uygulama Adı (İsteğe Bağlı)"
+      },
+      "type": "text",
+      "required": false,
+      "quote": true,
+      "placeholder": {
+        "en": "e.g. Visual Studio Code",
+        "tr": "örn. Visual Studio Code"
+      },
+      "hint": {
+        "en": "Use with 'search' or 'list' when you do not know the exact Package ID yet.",
+        "tr": "Tam Paket Kimliğini henüz bilmiyorsanız 'search' veya 'list' ile birlikte kullanın."
+      }
+    }
+  ],
+  "options": [
+    {
+      "key": "exact",
+      "label": {
+        "en": "Exact Match Only (-e)",
+        "tr": "Yalnızca Tam Eşleşme (-e)"
+      },
+      "flag": "-e",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Matches package IDs case-sensitively without fuzzy substring matching.",
+        "tr": "Paket kimliklerini kısmi eşleşme olmadan tam olarak eşleştirir."
+      }
+    },
+    {
+      "key": "silent",
+      "label": {
+        "en": "Silent / Unattended Mode (--silent)",
+        "tr": "Sessiz / Katılımsız Mod (--silent)"
+      },
+      "flag": "--silent",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Hides installer wizard windows and uses default installation options.",
+        "tr": "Kurulum sihirbazı pencerelerini gizler ve varsayılan ayarlarla kurar."
+      }
+    },
+    {
+      "key": "accept_agreements",
+      "label": {
+        "en": "Auto-Accept Package & Source Agreements",
+        "tr": "Paket ve Kaynak Sözleşmelerini Otomatik Onayla"
+      },
+      "flag": "--accept-package-agreements --accept-source-agreements",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Avoids interactive license prompts during unattended installs or upgrades.",
+        "tr": "Katılımsız kurulum veya güncellemelerde etkileşimli lisans onay sorularını atlar."
+      }
+    },
+    {
+      "key": "upgrade_all",
+      "label": {
+        "en": "Upgrade All Installed Packages (--all)",
+        "tr": "Tüm Yüklü Paketleri Güncelle (--all)"
+      },
+      "flag": "--all",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Use with 'upgrade' action (and empty Package ID) to update every Winget-tracked app.",
+        "tr": "Winget ile izlenen tüm uygulamaları güncellemek için 'upgrade' işlemiyle birlikte kullanın."
+      }
+    },
+    {
+      "key": "force",
+      "label": {
+        "en": "Force Operation & Override Hash/Checks (--force)",
+        "tr": "Zorla Uygula ve Kontrolleri Geçersiz Kıl (--force)"
+      },
+      "flag": "--force",
+      "default": false,
+      "danger_level": "high",
+      "warning_text": {
+        "en": "WARNING (--force): Overrides standard installer checks and may overwrite running apps or bypass safety warnings!",
+        "tr": "UYARI (--force): Standart kurulum kontrollerini atlar ve çalışan uygulamaların üzerine yazabilir!"
+      },
+      "hint": {
+        "en": "Use only when an installer is stuck or needs forced reinstallation.",
+        "tr": "Yalnızca bir kurulum takıldığında veya zorunlu yeniden kurulum gerektiğinde kullanın."
+      }
+    }
+  ]
+}

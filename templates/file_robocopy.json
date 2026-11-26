@@ -1,0 +1,221 @@
+{
+  "id": "file_robocopy",
+  "category": {
+    "en": "File Operations",
+    "tr": "Dosya İşlemleri"
+  },
+  "title": {
+    "en": "Robocopy Folder Sync",
+    "tr": "Robocopy Klasör Eşitleme"
+  },
+  "shell": "cmd",
+  "description": {
+    "en": "High-performance Windows directory copy, backup, and mirror utility with multithreading, exclusions, and retry controls.",
+    "tr": "Çoklu iş parçacığı, dışlama filtreleri ve yeniden deneme kontrolü ile yüksek performanslı Windows klasör kopyalama ve eşitleme aracı."
+  },
+  "base_command": "robocopy",
+  "command_pattern": "{base_command} {source} {destination} {threads} {exclude_files} {exclude_dirs} {flags}",
+  "inputs": [
+    {
+      "key": "source",
+      "label": {
+        "en": "Source Folder",
+        "tr": "Kaynak Klasör"
+      },
+      "type": "folder_picker",
+      "required": true,
+      "quote": true,
+      "placeholder": {
+        "en": "Select source directory...",
+        "tr": "Kaynak klasörü seçin..."
+      },
+      "hint": {
+        "en": "Directory containing files to copy from. Spaces and trailing slashes are sanitized automatically.",
+        "tr": "Kopyalanacak dosyaların bulunduğu kaynak dizin. Boşluklar ve sondaki ters eğik çizgiler otomatik temizlenir."
+      }
+    },
+    {
+      "key": "destination",
+      "label": {
+        "en": "Destination Folder",
+        "tr": "Hedef Klasör"
+      },
+      "type": "folder_picker",
+      "required": true,
+      "quote": true,
+      "placeholder": {
+        "en": "Select destination directory...",
+        "tr": "Hedef klasörü seçin..."
+      },
+      "hint": {
+        "en": "Target directory where files will be copied. Avoid selecting a root drive (C:\\) with /MIR or /MOVE.",
+        "tr": "Dosyaların kopyalanacağı hedef dizin. /MIR veya /MOVE etkinken kök sürücü (C:\\) seçmekten kaçının."
+      }
+    },
+    {
+      "key": "threads",
+      "label": {
+        "en": "Multithreading (/MT)",
+        "tr": "Çoklu İş Parçacığı (/MT)"
+      },
+      "type": "dropdown",
+      "required": false,
+      "quote": false,
+      "default": "/MT:8",
+      "hint": {
+        "en": "Number of parallel worker threads for faster copying on SSDs and fast network shares.",
+        "tr": "SSD'ler ve hızlı ağ paylaşımlarında daha hızlı kopyalama için paralel iş parçacığı sayısı."
+      },
+      "choices": [
+        {
+          "label": { "en": "8 Threads — Balanced (/MT:8)", "tr": "8 İş Parçacığı — Dengeli (/MT:8)" },
+          "value": "/MT:8"
+        },
+        {
+          "label": { "en": "16 Threads — Fast SSD (/MT:16)", "tr": "16 İş Parçacığı — Hızlı SSD (/MT:16)" },
+          "value": "/MT:16"
+        },
+        {
+          "label": { "en": "32 Threads — Maximum Throughput (/MT:32)", "tr": "32 İş Parçacığı — Maksimum Hız (/MT:32)" },
+          "value": "/MT:32"
+        },
+        {
+          "label": { "en": "Single-Threaded (No /MT)", "tr": "Tek İş Parçacığı (/MT Yok)" },
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "exclude_files",
+      "label": {
+        "en": "Exclude Files (/XF)",
+        "tr": "Hariç Tutulacak Dosyalar (/XF)"
+      },
+      "type": "text",
+      "required": false,
+      "quote": false,
+      "prefix": "/XF ",
+      "placeholder": {
+        "en": "e.g. *.tmp *.log thumbs.db",
+        "tr": "örn. *.tmp *.log thumbs.db"
+      },
+      "hint": {
+        "en": "Space-separated file names or wildcards to skip. Automatically prefixed with /XF when filled.",
+        "tr": "Atlanacak dosya adları veya joker karakterler (boşlukla ayrılmış). Doldurulduğunda başına /XF eklenir."
+      }
+    },
+    {
+      "key": "exclude_dirs",
+      "label": {
+        "en": "Exclude Directories (/XD)",
+        "tr": "Hariç Tutulacak Klasörler (/XD)"
+      },
+      "type": "text",
+      "required": false,
+      "quote": false,
+      "prefix": "/XD ",
+      "placeholder": {
+        "en": "e.g. node_modules .git Temp",
+        "tr": "örn. node_modules .git Temp"
+      },
+      "hint": {
+        "en": "Space-separated folder names or paths to skip. Automatically prefixed with /XD when filled.",
+        "tr": "Atlanacak klasör adları veya yolları. Doldurulduğunda başına /XD eklenir."
+      }
+    }
+  ],
+  "options": [
+    {
+      "key": "subdirs",
+      "label": {
+        "en": "Include Subdirectories & Empty Folders (/E)",
+        "tr": "Alt Klasörleri ve Boş Klasörleri Dahil Et (/E)"
+      },
+      "flag": "/E",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Copies the entire folder tree recursively, including empty directories.",
+        "tr": "Boş klasörler dahil tüm klasör ağacını özyinelemeli olarak kopyalar."
+      }
+    },
+    {
+      "key": "retry_limits",
+      "label": {
+        "en": "Cap Retries to 3 with 5s Wait (/R:3 /W:5)",
+        "tr": "Yeniden Denemeyi 3 ile Sınırla, 5sn Bekle (/R:3 /W:5)"
+      },
+      "flag": "/R:3 /W:5",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Prevents Robocopy from hanging on locked files (default Windows behavior retries 1,000,000 times).",
+        "tr": "Kilitli dosyalarda Robocopy'nin takılmasını önler (varsayılan Windows davranışı 1 milyon kez dener)."
+      }
+    },
+    {
+      "key": "restartable",
+      "label": {
+        "en": "Restartable Mode (/Z)",
+        "tr": "Kaldığı Yerden Devam Modu (/Z)"
+      },
+      "flag": "/Z",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Allows large transfers to resume if an unstable network share disconnects midway (slightly slower locally).",
+        "tr": "Kararsız ağ bağlantısı kesilirse büyük dosya aktarımlarının kaldığı yerden devam etmesini sağlar."
+      }
+    },
+    {
+      "key": "dry_run",
+      "label": {
+        "en": "Dry Run — Preview Only Without Copying (/L)",
+        "tr": "Deneme Çalıştırması — Kopyalamadan Listele (/L)"
+      },
+      "flag": "/L",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Simulates the operation and prints what would be copied or deleted without modifying any files.",
+        "tr": "Hiçbir dosyayı değiştirmeden neyin kopyalanıp silineceğini simüle eder."
+      }
+    },
+    {
+      "key": "mirror",
+      "label": {
+        "en": "Mirror Directories (/MIR)",
+        "tr": "Klasörleri Birebir Eşitle (/MIR)"
+      },
+      "flag": "/MIR",
+      "default": false,
+      "danger_level": "high",
+      "warning_text": {
+        "en": "WARNING (/MIR): Permanently deletes files and folders in the destination that no longer exist in the source!",
+        "tr": "UYARI (/MIR): Kaynakta bulunmayan tüm dosya ve klasörleri hedeften kalıcı olarak siler!"
+      },
+      "hint": {
+        "en": "Makes destination an exact replica of source by purging extra destination files.",
+        "tr": "Hedefi kaynağın birebir kopyası yapar ve hedefteki fazlalık dosyaları siler."
+      }
+    },
+    {
+      "key": "move_files",
+      "label": {
+        "en": "Move & Delete Source Files (/MOVE)",
+        "tr": "Taşı ve Kaynak Dosyaları Sil (/MOVE)"
+      },
+      "flag": "/MOVE",
+      "default": false,
+      "danger_level": "high",
+      "warning_text": {
+        "en": "WARNING (/MOVE): Deletes files and directories from the source immediately after copying them to the destination!",
+        "tr": "UYARI (/MOVE): Dosya ve klasörler hedefe kopyalandıktan hemen sonra kaynaktan silinir!"
+      },
+      "hint": {
+        "en": "Moves data instead of copying; verify destination space and test with /L first.",
+        "tr": "Kopyalamak yerine verileri taşır; önce hedef alanı doğrulayıp /L ile test edin."
+      }
+    }
+  ]
+}

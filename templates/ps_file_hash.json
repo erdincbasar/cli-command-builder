@@ -1,0 +1,89 @@
+{
+  "id": "ps_file_hash",
+  "category": {
+    "en": "PowerShell Automation",
+    "tr": "PowerShell Otomasyonu"
+  },
+  "title": {
+    "en": "File Integrity Hash",
+    "tr": "Dosya Bütünlük Özeti (Hash)"
+  },
+  "shell": "powershell",
+  "description": {
+    "en": "Compute cryptographic checksums (SHA256, SHA512, MD5, SHA1) using PowerShell Get-FileHash to verify downloaded installers or backups.",
+    "tr": "İndirilen kurulum dosyalarını veya yedekleri doğrulamak için PowerShell Get-FileHash ile kriptografik özet (SHA256, SHA512, MD5, SHA1) hesaplayın."
+  },
+  "base_command": "Get-FileHash",
+  "command_pattern": "{base_command} -Path {target_file} -Algorithm {algorithm} {flags}",
+  "inputs": [
+    {
+      "key": "target_file",
+      "label": {
+        "en": "File to Verify",
+        "tr": "Doğrulanacak Dosya"
+      },
+      "type": "file_picker",
+      "required": true,
+      "quote": true,
+      "placeholder": {
+        "en": "Select a file (e.g. installer.exe or image.iso)...",
+        "tr": "Bir dosya seçin (örn. kurulum.exe veya imaj.iso)..."
+      },
+      "hint": {
+        "en": "Select any local file to generate its checksum digest.",
+        "tr": "Doğrulama özetini hesaplamak için yerel bir dosya seçin."
+      }
+    },
+    {
+      "key": "algorithm",
+      "label": {
+        "en": "Hash Algorithm",
+        "tr": "Hash Algoritması"
+      },
+      "type": "dropdown",
+      "required": true,
+      "quote": false,
+      "default": "SHA256",
+      "hint": {
+        "en": "SHA256 and SHA512 are recommended for security verification; MD5 and SHA1 are for legacy compatibility.",
+        "tr": "Güvenlik doğrulaması için SHA256 ve SHA512 önerilir; MD5 ve SHA1 yalnızca eski sistem uyumluluğu içindir."
+      },
+      "choices": [
+        { "label": { "en": "SHA256 (Recommended Standard)", "tr": "SHA256 (Önerilen Standart)" }, "value": "SHA256" },
+        { "label": { "en": "SHA512 (Maximum Digest Strength)", "tr": "SHA512 (En Yüksek Özet Gücü)" }, "value": "SHA512" },
+        { "label": { "en": "MD5 (Legacy Checksums Only)", "tr": "MD5 (Yalnızca Eski Kontrol Toplamları)" }, "value": "MD5" },
+        { "label": { "en": "SHA1 (Legacy Compatibility)", "tr": "SHA1 (Eski Uyumluluk)" }, "value": "SHA1" }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "format_list",
+      "label": {
+        "en": "Display Full Unclipped Hash (| Format-List)",
+        "tr": "Tam Hash Değerini Kısaltmadan Göster (| Format-List)"
+      },
+      "flag": "| Format-List",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Prevents PowerShell's default table output from truncating long SHA256/SHA512 hashes with '...'.",
+        "tr": "PowerShell varsayılan tablo görünümünün uzun SHA256/SHA512 özetlerini '...' ile kesmesini önler."
+      }
+    },
+    {
+      "key": "copy_hash",
+      "label": {
+        "en": "Copy Result Directly to Clipboard (| Set-Clipboard)",
+        "tr": "Sonucu Doğrudan Panoya Kopyala (| Set-Clipboard)"
+      },
+      "flag": "| Set-Clipboard",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Sends the formatted hash output directly to your Windows clipboard when executed.",
+        "tr": "Çalıştırıldığında özet çıktısını doğrudan Windows panosuna gönderir."
+      }
+    }
+  ]
+}

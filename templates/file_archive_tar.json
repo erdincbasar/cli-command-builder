@@ -1,0 +1,138 @@
+{
+  "id": "file_archive_tar",
+  "category": {
+    "en": "File Operations",
+    "tr": "Dosya İşlemleri"
+  },
+  "title": {
+    "en": "Archive & Extract (tar)",
+    "tr": "Arşivle ve Çıkar (tar)"
+  },
+  "shell": "cmd",
+  "description": {
+    "en": "Compress folders into .zip or .tar.gz archives, or extract and inspect existing archives using Windows built-in tar.",
+    "tr": "Windows yerleşik tar aracını kullanarak klasörleri .zip veya .tar.gz olarak sıkıştırın ya da mevcut arşivleri çıkarın."
+  },
+  "base_command": "tar",
+  "command_pattern": "{base_command} {flags} {operation} {archive_file} {source_folder} {extract_dir}",
+  "inputs": [
+    {
+      "key": "operation",
+      "label": {
+        "en": "Archive Operation",
+        "tr": "Arşiv İşlemi"
+      },
+      "type": "dropdown",
+      "required": true,
+      "quote": false,
+      "default": "-czf",
+      "hint": {
+        "en": "Windows 10/11 includes bsdtar natively, supporting .tar.gz and auto-detected .zip (-a).",
+        "tr": "Windows 10/11 yerel bsdtar içerir; .tar.gz ve otomatik formatlı .zip (-a) arşivlerini destekler."
+      },
+      "choices": [
+        {
+          "label": { "en": "Compress to .tar.gz (-czf)", "tr": ".tar.gz Olarak Sıkıştır (-czf)" },
+          "value": "-czf"
+        },
+        {
+          "label": { "en": "Compress to .zip (-a -cf)", "tr": ".zip Olarak Sıkıştır (-a -cf)" },
+          "value": "-a -cf"
+        },
+        {
+          "label": { "en": "Extract Archive (-xf)", "tr": "Arşivi Çıkar (-xf)" },
+          "value": "-xf"
+        },
+        {
+          "label": { "en": "List Archive Contents (-tf)", "tr": "Arşiv İçeriğini Listele (-tf)" },
+          "value": "-tf"
+        }
+      ]
+    },
+    {
+      "key": "archive_file",
+      "label": {
+        "en": "Archive File Path (.zip / .tar.gz)",
+        "tr": "Arşiv Dosyası Yolu (.zip / .tar.gz)"
+      },
+      "type": "file_picker",
+      "required": true,
+      "quote": true,
+      "placeholder": {
+        "en": "e.g. C:\\Backups\\project.tar.gz or archive.zip",
+        "tr": "örn. C:\\Yedek\\proje.tar.gz veya arsiv.zip"
+      },
+      "hint": {
+        "en": "Pick an existing archive to extract/list, or type a new output file path when compressing.",
+        "tr": "Çıkarmak/listelemek için mevcut arşivi seçin veya sıkıştırmak için yeni bir dosya yolu yazın."
+      }
+    },
+    {
+      "key": "source_folder",
+      "label": {
+        "en": "Folder to Compress (Optional)",
+        "tr": "Sıkıştırılacak Klasör (İsteğe Bağlı)"
+      },
+      "type": "folder_picker",
+      "required": false,
+      "quote": true,
+      "placeholder": {
+        "en": "Select folder when creating an archive...",
+        "tr": "Arşiv oluştururken kaynak klasörü seçin..."
+      },
+      "hint": {
+        "en": "Used when compressing. Leave blank when extracting or listing contents.",
+        "tr": "Sıkıştırma işleminde kullanılır. Çıkarma veya listeleme sırasında boş bırakın."
+      }
+    },
+    {
+      "key": "extract_dir",
+      "label": {
+        "en": "Extraction Destination (-C)",
+        "tr": "Çıkarma Hedef Klasörü (-C)"
+      },
+      "type": "folder_picker",
+      "required": false,
+      "quote": true,
+      "prefix": "-C ",
+      "placeholder": {
+        "en": "Optional destination folder for extraction...",
+        "tr": "Çıkarma için isteğe bağlı hedef klasör..."
+      },
+      "hint": {
+        "en": "Changes target directory before extracting (-C). Leave blank to extract into current folder.",
+        "tr": "Çıkarmadan önce hedef dizini değiştirir (-C). Mevcut klasöre çıkarmak için boş bırakın."
+      }
+    }
+  ],
+  "options": [
+    {
+      "key": "verbose",
+      "label": {
+        "en": "Verbose Output — List Processed Files (-v)",
+        "tr": "Ayrıntılı Çıktı — İşlenen Dosyaları Göster (-v)"
+      },
+      "flag": "-v",
+      "default": true,
+      "danger_level": "none",
+      "hint": {
+        "en": "Displays every file path as it is compressed or extracted.",
+        "tr": "Sıkıştırılan veya çıkarılan her dosyanın yolunu ekranda gösterir."
+      }
+    },
+    {
+      "key": "strip_top",
+      "label": {
+        "en": "Strip Top-Level Folder on Extract (--strip-components=1)",
+        "tr": "Çıkarırken En Üst Klasörü Kaldır (--strip-components=1)"
+      },
+      "flag": "--strip-components=1",
+      "default": false,
+      "danger_level": "none",
+      "hint": {
+        "en": "Removes the leading wrapper folder inside an archive when extracting.",
+        "tr": "Arşiv içindeki en dış kapsayıcı klasör katmanını atlayarak dosyaları çıkarır."
+      }
+    }
+  ]
+}
